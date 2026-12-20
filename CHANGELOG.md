@@ -7,6 +7,8 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
 ### Added
 
 - `[JsonUnionTag]` and `[JsonUnionCase]`: a tag property for the object cases of a C# union, and per-case tag names.
@@ -14,3 +16,6 @@ in `PublicAPI.*.txt`) needs a new major version.
   generator writes. Works with reflection-based and source-generated serialization and under Native AOT.
 - `JsonUnionTagClassifier`: reads tags through System.Text.Json's own union converter, for read-only use.
 - Analyzer diagnostics MLJU001 to MLJU009 and MLJU100.
+
+[Unreleased]: https://github.com/masonlab-one/json-tagged-unions/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/masonlab-one/json-tagged-unions/releases/tag/v0.1.0
