@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q "<PackageProjectUrl>https://docs.masonlab.one/packages/json-tagged-unions/</PackageProjectUrl>" Directory.Build.props || { echo "::error::PackageProjectUrl in Directory.Build.props must be https://docs.masonlab.one/packages/json-tagged-unions/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/json-tagged-unions/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/json-tagged-unions/"; exit 1; }
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test -c Release
+      # dotnet format loads the Debug build of the source generator, so the converters it writes are in the workspace.
+      - run: dotnet build src/MasonLab.Json.TaggedUnions.Generators
+      - run: dotnet format --verify-no-changes
+      - name: Native AOT sample (fails on any trim or AOT warning)
+        run: |
+          dotnet publish samples/AotSample -c Release -r linux-x64 -o aot
+          ./aot/AotSample
+      - run: dotnet pack src/MasonLab.Json.TaggedUnions -c Release -o artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/*nupkg

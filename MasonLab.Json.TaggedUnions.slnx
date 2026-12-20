@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/AotSample/AotSample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MasonLab.Json.TaggedUnions/MasonLab.Json.TaggedUnions.csproj" />
+    <Project Path="src/MasonLab.Json.TaggedUnions.Generators/MasonLab.Json.TaggedUnions.Generators.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MasonLab.Json.TaggedUnions.Tests/MasonLab.Json.TaggedUnions.Tests.csproj" />
+  </Folder>
+</Solution>
