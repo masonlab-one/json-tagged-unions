@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    # One pull request a week for every NuGet update, so related bumps (xunit.v3 and its runner) land together.
+    groups:
+      nuget:
+        patterns: ["*"]
+    ignore:
+      # The source generator must load in the .NET 11.0.1xx SDK, whose compiler is Roslyn 5.12. A newer
+      # Microsoft.CodeAnalysis would make it fail to load there, so raise these by hand with the SDK floor.
+      - dependency-name: "Microsoft.CodeAnalysis.CSharp"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "Microsoft.CodeAnalysis.Analyzers"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "Microsoft.CodeAnalysis.CSharp.Workspaces"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

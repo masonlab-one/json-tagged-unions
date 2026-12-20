@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <!-- Native AOT: the build fails on any trim or AOT warning, and the published binary is run in CI. -->
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1515;CA1812;CA1050</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MasonLab.Json.TaggedUnions/MasonLab.Json.TaggedUnions.csproj" />
+    <ProjectReference Include="../../src/MasonLab.Json.TaggedUnions.Generators/MasonLab.Json.TaggedUnions.Generators.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

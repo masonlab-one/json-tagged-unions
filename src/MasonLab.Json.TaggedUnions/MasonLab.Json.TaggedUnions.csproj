@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- C# union types and the System.Text.Json union contract exist from .NET 11 on, so there is no .NET 10 target. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <PackageId>MasonLab.Json.TaggedUnions</PackageId>
+    <Description>Tagged JSON for C# union types with System.Text.Json: [JsonUnionTag] writes a type tag ("$type" or your own name) into object cases and reads it back in any position. A source generator emits an AOT-safe converter, and an analyzer flags unions whose cases System.Text.Json cannot tell apart.</Description>
+    <PackageTags>json;system.text.json;union;csharp-15;discriminated-union;tagged-union;source-generator;aot</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Package validation has no earlier version to compare with until 0.1.0 ships. -->
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The generator is built first and packed beside the library; consumers get it as an analyzer. -->
+    <ProjectReference Include="../MasonLab.Json.TaggedUnions.Generators/MasonLab.Json.TaggedUnions.Generators.csproj"
+                      ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <None Include="../MasonLab.Json.TaggedUnions.Generators/bin/$(Configuration)/netstandard2.0/MasonLab.Json.TaggedUnions.Generators.dll"
+          Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MasonLab.Json.TaggedUnions.Tests" />
+  </ItemGroup>
+</Project>
