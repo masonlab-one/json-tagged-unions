@@ -23,7 +23,7 @@ jobs:
         run: |
           dotnet publish samples/AotSample -c Release -r linux-x64 -o aot
           ./aot/AotSample
-      - run: dotnet pack src/MasonLab.Json.TaggedUnions -c Release -o artifacts
+      - run: dotnet pack MasonLab.Json.TaggedUnions.slnx -c Release -o artifacts
       - uses: actions/upload-artifact@v7
         with:
           name: packages

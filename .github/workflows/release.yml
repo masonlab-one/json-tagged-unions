@@ -1,5 +1,6 @@
 name: release
-# Publishes to nuget.org when a version tag (v0.1.0, v1.2.3-rc.1) is pushed on main.
+# Publishes every package (MasonLab.Json.TaggedUnions, MasonLab.Json.TaggedUnions.OpenApi) to nuget.org when a version
+# tag (v0.1.0, v1.2.3-rc.1) is pushed on main.
 # Uses nuget.org Trusted Publishing: no API key is stored; NuGet/login trades a GitHub OIDC token for a 1-hour key.
 on:
   push:
@@ -22,10 +23,15 @@ jobs:
           dotnet-version: 11.0.x
       - name: Test
         run: dotnet test -c Release
+      # Packs every packable project in the solution (the src packages; tests and samples are not packable), then checks
+      # that each package is there, so a new package cannot be left out of a release.
       - name: Pack
         run: |
           version="${GITHUB_REF_NAME#v}"
-          dotnet pack src/MasonLab.Json.TaggedUnions -c Release -o artifacts -p:Version="$version"
+          dotnet pack MasonLab.Json.TaggedUnions.slnx -c Release -o artifacts -p:Version="$version"
+          for package in MasonLab.Json.TaggedUnions MasonLab.Json.TaggedUnions.OpenApi; do
+            test -f "artifacts/$package.$version.nupkg" || { echo "::error::$package.$version.nupkg was not packed"; exit 1; }
+          done
       - name: NuGet login (OIDC to temporary API key)
         uses: NuGet/login@v1
         id: login

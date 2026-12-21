@@ -1,0 +1,3 @@
+#nullable enable
+MasonLab.Json.TaggedUnions.OpenApi.TaggedUnionOpenApiOptionsExtensions
+static MasonLab.Json.TaggedUnions.OpenApi.TaggedUnionOpenApiOptionsExtensions.AddTaggedUnions(this Microsoft.AspNetCore.OpenApi.OpenApiOptions! options) -> Microsoft.AspNetCore.OpenApi.OpenApiOptions!

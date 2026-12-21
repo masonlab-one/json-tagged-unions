@@ -28,10 +28,18 @@ namespace MasonLab.Json.TaggedUnions;
 /// public sealed partial class PetJsonConverter : JsonTaggedUnionConverter&lt;Pet&gt;;
 /// </code>
 /// </example>
-public abstract class JsonTaggedUnionConverter<TUnion> : JsonConverter<TUnion>
+public abstract class JsonTaggedUnionConverter<TUnion> : JsonConverter<TUnion>, IJsonUnionTagMapSource
 {
     /// <summary>Creates the converter. Generated converters have a public parameterless constructor.</summary>
     protected JsonTaggedUnionConverter()
     {
     }
+
+    /// <summary>
+    /// The union's tags. The source generator overrides it; read it through
+    /// <see cref="JsonUnionTagMap.FromConverter(JsonConverter)"/>.
+    /// </summary>
+    protected virtual JsonUnionTagMap? TagMap => null;
+
+    JsonUnionTagMap? IJsonUnionTagMapSource.TagMap => TagMap;
 }

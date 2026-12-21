@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Same target as MasonLab.Json.TaggedUnions: C# unions exist from .NET 11 on. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <PackageId>MasonLab.Json.TaggedUnions.OpenApi</PackageId>
+    <Description>OpenAPI schemas for MasonLab.Json.TaggedUnions with Microsoft.AspNetCore.OpenApi: options.AddTaggedUnions() describes each tagged C# union as oneOf its cases, gives every object case its tag property as a required constant, and adds a discriminator with a mapping when every case is an object.</Description>
+    <PackageTags>json;system.text.json;union;csharp-15;discriminated-union;tagged-union;openapi;aspnetcore;discriminator</PackageTags>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- PrivateAssets="none": an app that installs only this package gets Microsoft.AspNetCore.OpenApi as if it had
+         installed it itself, build targets included. Without them its XML comment generator fails to compile (CS9137). -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" PrivateAssets="none" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- PrivateAssets="none" keeps the core package's source generator flowing to apps that install only this package. -->
+    <ProjectReference Include="../MasonLab.Json.TaggedUnions/MasonLab.Json.TaggedUnions.csproj" PrivateAssets="none" />
+  </ItemGroup>
+</Project>

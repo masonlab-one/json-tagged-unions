@@ -1,6 +1,6 @@
 # Source generation and Native AOT
 
-_Step 4 of 7 in the [reading order](../README.md#reading-order)._
+_Step 4 of 8 in the [reading order](../README.md#reading-order)._
 
 How tagged unions work with a `JsonSerializerContext`, and what to list in it.
 

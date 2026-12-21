@@ -5,8 +5,10 @@
   <Folder Name="/src/">
     <Project Path="src/MasonLab.Json.TaggedUnions/MasonLab.Json.TaggedUnions.csproj" />
     <Project Path="src/MasonLab.Json.TaggedUnions.Generators/MasonLab.Json.TaggedUnions.Generators.csproj" />
+    <Project Path="src/MasonLab.Json.TaggedUnions.OpenApi/MasonLab.Json.TaggedUnions.OpenApi.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MasonLab.Json.TaggedUnions.Tests/MasonLab.Json.TaggedUnions.Tests.csproj" />
+    <Project Path="tests/MasonLab.Json.TaggedUnions.OpenApi.Tests/MasonLab.Json.TaggedUnions.OpenApi.Tests.csproj" />
   </Folder>
 </Solution>

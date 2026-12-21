@@ -1,6 +1,6 @@
 # API reference
 
-_Step 6 of 7 in the [reading order](README.md#reading-order)._
+_Step 7 of 8 in the [reading order](README.md#reading-order)._
 
 Every public type, attribute and diagnostic, and the behaviour you can rely on.
 
@@ -20,11 +20,22 @@ classDiagram
         <<abstract>>
     }
     class JsonUnionTagClassifier
-    class JsonUnionTagMap
+    class JsonUnionTagMap {
+        +Type UnionType
+        +string PropertyName
+        +IReadOnlyList~Type~ CaseTypes
+        +GetTag(caseIndex, options) string?
+        +FromConverter(converter)$ JsonUnionTagMap?
+    }
+    class TaggedUnionOpenApiOptionsExtensions {
+        <<static>>
+        +AddTaggedUnions(OpenApiOptions)$ OpenApiOptions
+    }
     JsonConverter~TUnion~ <|-- JsonTaggedUnionConverter~TUnion~
     JsonTypeClassifierFactory <|-- JsonUnionTagClassifier
     JsonTaggedUnionConverter~TUnion~ ..> JsonUnionTagMap : generated code uses
     JsonUnionTagClassifier ..> JsonUnionTagMap : uses
+    TaggedUnionOpenApiOptionsExtensions ..> JsonUnionTagMap : reads tags through FromConverter
 ```
 
 | Type | What it is |
@@ -34,6 +45,8 @@ classDiagram
 | `JsonTaggedUnionConverter<TUnion>` | Base class of your partial tag converter. The source generator writes `Read` and `Write`. |
 | `JsonUnionTagClassifier` | A `JsonTypeClassifierFactory` that reads tags of unions with `[JsonUnionTag]`, for read-only use. |
 | `JsonUnionTagMap` | Shared reading and writing steps behind the converters and the classifier. Hidden from IntelliSense; not needed in application code. |
+| `JsonUnionTagMap.FromConverter(converter)` | The tag map of a generated tag converter (tag property, `CaseTypes`, `GetTag`), or `null`. For tools that describe the JSON, such as the OpenAPI package. |
+| `TaggedUnionOpenApiOptionsExtensions.AddTaggedUnions` | In MasonLab.Json.TaggedUnions.OpenApi: describes unions with a tag converter in Microsoft.AspNetCore.OpenApi documents. See [OpenAPI schemas](flows/openapi-schemas.md). |
 
 ## Rules you can rely on
 
@@ -47,6 +60,8 @@ classDiagram
 - JSON `null` reads as the union's nullable case (`int?`) if it has one, or else the default union. A default union is
   written as `null`.
 - Unknown, missing and non-string tags throw `JsonException`, never another case.
+- `AddTaggedUnions()` never changes a case type's own schema component; each union gets its own case components
+  (`PetCat`), and a discriminator only when every case is an object.
 
 ## Diagnostics
 
@@ -74,6 +89,6 @@ MLJU100 cannot see converters or classifiers added to `JsonSerializerOptions` in
 ---
 
 <!-- nav -->
-- Previous: [Read tags only](flows/read-tags-only.md)
+- Previous: [OpenAPI schemas](flows/openapi-schemas.md)
 - [Documentation home](README.md)
 - Next: [Troubleshooting and FAQ](troubleshooting.md)

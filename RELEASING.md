@@ -23,15 +23,15 @@ sequenceDiagram
     RW->>RW: Fail unless the tag is on main
     RW-->>M: Waits for "nuget" environment approval
     M->>RW: Approve
-    RW->>RW: dotnet test, then dotnet pack -p:Version=X.Y.Z
+    RW->>RW: dotnet test, then dotnet pack every package -p:Version=X.Y.Z
     RW->>NG: NuGet/login trades the GitHub OIDC token for a 1-hour key
     RW->>NG: dotnet nuget push (skip duplicates)
 ```
 
 ## Before tagging
 
-1. Move entries from `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt` (previews before 1.0.0 may keep them
-   unshipped).
+1. In each package, move entries from `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt` (previews before 1.0.0 may
+   keep them unshipped).
 2. Rename `[Unreleased]` in `CHANGELOG.md` to the version and date, and add a fresh `[Unreleased]`.
 3. Merge that change to `main`.
 

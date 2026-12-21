@@ -1,6 +1,6 @@
 # Read tagged JSON
 
-_Step 3 of 7 in the [reading order](../README.md#reading-order)._
+_Step 3 of 8 in the [reading order](../README.md#reading-order)._
 
 How the generated converter picks the case when System.Text.Json deserializes a union.
 
