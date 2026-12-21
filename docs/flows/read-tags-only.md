@@ -1,6 +1,6 @@
 # Read tags only
 
-_Step 5 of 7 in the [reading order](../README.md#reading-order)._
+_Step 5 of 8 in the [reading order](../README.md#reading-order)._
 
 `JsonUnionTagClassifier` reads tagged JSON through System.Text.Json's own union converter. Use it to consume tagged
 JSON from another service while your own output stays untagged, or with no converter class at all.
@@ -53,4 +53,4 @@ The classifier uses the same tags and errors as the generated converter, so the 
 <!-- nav -->
 - Previous: [Source generation and Native AOT](source-generation-and-aot.md)
 - [Documentation home](../README.md)
-- Next: [API reference](../reference.md)
+- Next: [OpenAPI schemas](openapi-schemas.md)

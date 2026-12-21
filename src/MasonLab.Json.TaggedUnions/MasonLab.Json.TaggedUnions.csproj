@@ -6,8 +6,9 @@
     <Description>Tagged JSON for C# union types with System.Text.Json: [JsonUnionTag] writes a type tag ("$type" or your own name) into object cases and reads it back in any position. A source generator emits an AOT-safe converter, and an analyzer flags unions whose cases System.Text.Json cannot tell apart.</Description>
     <PackageTags>json;system.text.json;union;csharp-15;discriminated-union;tagged-union;source-generator;aot</PackageTags>
     <IsAotCompatible>true</IsAotCompatible>
-    <!-- Package validation has no earlier version to compare with until 0.1.0 ships. -->
+    <!-- Package validation compares the public API with the last release on nuget.org. -->
     <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>0.1.0</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- The generator is built first and packed beside the library; consumers get it as an analyzer. -->

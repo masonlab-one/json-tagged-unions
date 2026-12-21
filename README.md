@@ -26,6 +26,13 @@ This package writes a tag into each object case and reads it back, wherever it s
 {"kind":"cat","Name":"Tom","Lives":9}
 ```
 
+## Packages
+
+| Package | What it does |
+| --- | --- |
+| [MasonLab.Json.TaggedUnions](https://www.nuget.org/packages/MasonLab.Json.TaggedUnions) | Writes and reads the tag. Source generator, analyzer, no dependencies beyond System.Text.Json. |
+| [MasonLab.Json.TaggedUnions.OpenApi](https://www.nuget.org/packages/MasonLab.Json.TaggedUnions.OpenApi) | Describes tagged unions in ASP.NET Core OpenAPI documents: `oneOf`, tag properties, discriminators. |
+
 ## Install
 
 ```bash
@@ -99,6 +106,26 @@ To read tagged JSON with System.Text.Json's own union converter and write untagg
 [JsonUnion(TypeClassifier = typeof(JsonUnionTagClassifier))]
 public union IncomingPet(Cat, Dog);
 ```
+
+### OpenAPI
+
+ASP.NET Core describes a union with a custom converter as `{}`. Add the OpenAPI package and one call:
+
+```bash
+dotnet add package MasonLab.Json.TaggedUnions.OpenApi
+```
+
+```csharp
+using MasonLab.Json.TaggedUnions.OpenApi;
+
+builder.Services.AddOpenApi(options => options.AddTaggedUnions());
+```
+
+`Pet` then becomes `oneOf` the components `PetCat` and `PetDog`, each the tag property (`kind`, a required string with
+one value) plus the case type's own schema, and a discriminator maps `cat` and `dog` to them. The `Cat` and `Dog`
+components stay untagged. A union with string, number, Boolean or array cases gets `oneOf` without a discriminator, as
+those values carry no tag. Details:
+[OpenAPI schemas](https://github.com/masonlab-one/json-tagged-unions/blob/main/docs/flows/openapi-schemas.md).
 
 ### Analyzer
 

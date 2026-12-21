@@ -64,10 +64,15 @@ internal static class ConverterSource
 
     private static void WriteMap(StringBuilder source, UnionAnalysis analysis, string unionName)
     {
+        var types = string.Join(", ", analysis.Cases.Select(c => "typeof(" + TypeName(c.Type) + ")"));
         var names = string.Join(", ", analysis.Cases.Select(c => c.Tag is null ? "null" : Literal(c.Tag)));
         var policies = string.Join(", ", analysis.Cases.Select(c => c.TagFollowsNamingPolicy ? "true" : "false"));
-        source.Append("    private static readonly ").Append(Map).Append(" TagMap = new(typeof(").Append(unionName).Append("), ")
-            .Append(Literal(analysis.PropertyName)).Append(", new string?[] { ").Append(names).Append(" }, new bool[] { ").Append(policies).AppendLine(" });");
+        source.Append("    private static readonly ").Append(Map).Append(" Tags = new(typeof(").Append(unionName).Append("), ")
+            .Append(Literal(analysis.PropertyName)).Append(", new global::System.Type[] { ").Append(types).Append(" }, new string?[] { ").Append(names)
+            .Append(" }, new bool[] { ").Append(policies).AppendLine(" });");
+        source.AppendLine();
+        source.AppendLine("    /// <inheritdoc />");
+        source.Append("    protected override ").Append(Map).AppendLine(" TagMap => Tags;");
         source.AppendLine();
     }
 
@@ -87,12 +92,12 @@ internal static class ConverterSource
         if (tagged.Count > 0)
         {
             source.Append("            case ").Append(Json).AppendLine(".JsonTokenType.StartObject:");
-            source.AppendLine("                switch (TagMap.ReadCaseIndex(reader, options))");
+            source.AppendLine("                switch (Tags.ReadCaseIndex(reader, options))");
             source.AppendLine("                {");
             foreach (var unionCase in tagged)
             {
                 source.Append("                    case ").Append(unionCase.Index).Append(": return new ").Append(unionName)
-                    .Append("(TagMap.ReadCase(ref reader, Info<").Append(TypeName(unionCase.Type)).AppendLine(">(options))!);");
+                    .Append("(Tags.ReadCase(ref reader, Info<").Append(TypeName(unionCase.Type)).AppendLine(">(options))!);");
             }
 
             source.AppendLine("                }");
@@ -128,7 +133,7 @@ internal static class ConverterSource
         var fallback = analysis.Fallback;
         if (fallback is null)
         {
-            source.AppendLine("        throw TagMap.NoCaseFor(reader.TokenType);");
+            source.AppendLine("        throw Tags.NoCaseFor(reader.TokenType);");
         }
         else
         {
@@ -159,7 +164,7 @@ internal static class ConverterSource
             source.Append("                ");
             if (unionCase.IsTagged)
             {
-                source.Append("TagMap.WriteCase(writer, (").Append(caseType).Append(')').Append(variable).Append(", Info<").Append(caseType).Append(">(options), ")
+                source.Append("Tags.WriteCase(writer, (").Append(caseType).Append(')').Append(variable).Append(", Info<").Append(caseType).Append(">(options), ")
                     .Append(unionCase.Index).AppendLine(");");
             }
             else

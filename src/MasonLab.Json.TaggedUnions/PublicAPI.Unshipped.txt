@@ -1,25 +1,5 @@
 #nullable enable
-const MasonLab.Json.TaggedUnions.JsonUnionTagAttribute.DefaultPropertyName = "$type" -> string!
-MasonLab.Json.TaggedUnions.JsonUnionCaseAttribute
-MasonLab.Json.TaggedUnions.JsonUnionCaseAttribute.CaseType.get -> System.Type!
-MasonLab.Json.TaggedUnions.JsonUnionCaseAttribute.JsonUnionCaseAttribute(System.Type! caseType, string! tag) -> void
-MasonLab.Json.TaggedUnions.JsonUnionCaseAttribute.Tag.get -> string!
-MasonLab.Json.TaggedUnions.JsonUnionTagAttribute
-MasonLab.Json.TaggedUnions.JsonUnionTagAttribute.JsonUnionTagAttribute() -> void
-MasonLab.Json.TaggedUnions.JsonUnionTagAttribute.JsonUnionTagAttribute(string! propertyName) -> void
-MasonLab.Json.TaggedUnions.JsonUnionTagAttribute.PropertyName.get -> string!
-MasonLab.Json.TaggedUnions.JsonUnionTagClassifier
-MasonLab.Json.TaggedUnions.JsonUnionTagClassifier.JsonUnionTagClassifier() -> void
-MasonLab.Json.TaggedUnions.JsonUnionTagMap
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.GetTag(int caseIndex, System.Text.Json.JsonSerializerOptions! options) -> string?
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.JsonUnionTagMap(System.Type! unionType, string! propertyName, string?[]! names, bool[]! followsNamingPolicy) -> void
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.NoCaseFor(System.Text.Json.JsonTokenType tokenType) -> System.Text.Json.JsonException!
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.PropertyName.get -> string!
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.ReadCase<T>(ref System.Text.Json.Utf8JsonReader reader, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! typeInfo) -> T?
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.ReadCaseIndex(System.Text.Json.Utf8JsonReader reader, System.Text.Json.JsonSerializerOptions! options) -> int
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.UnionType.get -> System.Type!
-MasonLab.Json.TaggedUnions.JsonUnionTagMap.WriteCase<T>(System.Text.Json.Utf8JsonWriter! writer, T value, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T>! typeInfo, int caseIndex) -> void
-override MasonLab.Json.TaggedUnions.JsonUnionTagClassifier.CanClassify(System.Text.Json.Serialization.JsonTypeClassifierContext! context) -> bool
-override MasonLab.Json.TaggedUnions.JsonUnionTagClassifier.CreateJsonClassifier(System.Text.Json.Serialization.JsonTypeClassifierContext! context, System.Text.Json.JsonSerializerOptions! options) -> System.Text.Json.Serialization.JsonTypeClassifier!
-MasonLab.Json.TaggedUnions.JsonTaggedUnionConverter<TUnion>
-MasonLab.Json.TaggedUnions.JsonTaggedUnionConverter<TUnion>.JsonTaggedUnionConverter() -> void
+MasonLab.Json.TaggedUnions.JsonUnionTagMap.CaseTypes.get -> System.Collections.Generic.IReadOnlyList<System.Type!>!
+MasonLab.Json.TaggedUnions.JsonUnionTagMap.JsonUnionTagMap(System.Type! unionType, string! propertyName, System.Type![]! caseTypes, string?[]! names, bool[]! followsNamingPolicy) -> void
+static MasonLab.Json.TaggedUnions.JsonUnionTagMap.FromConverter(System.Text.Json.Serialization.JsonConverter? converter) -> MasonLab.Json.TaggedUnions.JsonUnionTagMap?
+virtual MasonLab.Json.TaggedUnions.JsonTaggedUnionConverter<TUnion>.TagMap.get -> MasonLab.Json.TaggedUnions.JsonUnionTagMap?

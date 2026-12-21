@@ -1,6 +1,6 @@
 # Troubleshooting and FAQ
 
-_Step 7 of 7 in the [reading order](README.md#reading-order)._
+_Step 8 of 8 in the [reading order](README.md#reading-order)._
 
 Answers to the problems people hit first. Each links to the page with the full detail.
 
@@ -29,6 +29,17 @@ The writer and reader use different naming policies. Default tags follow `Proper
 
 That is deliberate: the tag names the case, not the type argument, so `Result<Order>` and `Result<Invoice>` share a wire
 format. C# does not allow `typeof(T)` in an attribute, so this version cannot rename a type-parameter case.
+
+## My union is `{}` in the OpenAPI document
+
+Microsoft.AspNetCore.OpenApi cannot see inside a custom converter. Install MasonLab.Json.TaggedUnions.OpenApi and call
+`options.AddTaggedUnions()` in `AddOpenApi`. See [OpenAPI schemas](flows/openapi-schemas.md).
+
+## My union has `oneOf` but no discriminator, or `anyOf`
+
+A union with a string, number, Boolean or array case gets no discriminator: those values carry no tag property. A case
+of unknown shape (`JsonElement`, `object`) matches any value, so the union becomes `anyOf`. Both are deliberate; see
+[OpenAPI schemas](flows/openapi-schemas.md#mixed-unions-get-no-discriminator).
 
 ## Why do I declare the converter class myself?
 

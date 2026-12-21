@@ -1,6 +1,6 @@
 # Write tagged JSON
 
-_Step 2 of 7 in the [reading order](../README.md#reading-order)._
+_Step 2 of 8 in the [reading order](../README.md#reading-order)._
 
 What the generated converter does when System.Text.Json serializes a union, and how each tag is named.
 

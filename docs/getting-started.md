@@ -1,6 +1,6 @@
 # Getting started
 
-_Step 1 of 7 in the [reading order](README.md#reading-order)._
+_Step 1 of 8 in the [reading order](README.md#reading-order)._
 
 Start here. This page takes one union from install to JSON that round-trips, and links each step to the page that
 explains it in depth.
@@ -86,6 +86,7 @@ Details: [Source generation and Native AOT](flows/source-generation-and-aot.md).
 
 ## Where to go next
 
+- Describe tagged unions in an ASP.NET Core OpenAPI document: [OpenAPI schemas](flows/openapi-schemas.md).
 - Every public type and diagnostic: [API reference](reference.md).
 - Something fails: [Troubleshooting and FAQ](troubleshooting.md).
 
