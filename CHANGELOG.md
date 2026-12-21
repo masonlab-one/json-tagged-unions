@@ -7,6 +7,8 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 ### Added
 
 - New package `MasonLab.Json.TaggedUnions.OpenApi`: `options.AddTaggedUnions()` for Microsoft.AspNetCore.OpenApi
@@ -36,5 +38,6 @@ in `PublicAPI.*.txt`) needs a new major version.
 - `JsonUnionTagClassifier`: reads tags through System.Text.Json's own union converter, for read-only use.
 - Analyzer diagnostics MLJU001 to MLJU009 and MLJU100.
 
-[Unreleased]: https://github.com/masonlab-one/json-tagged-unions/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/masonlab-one/json-tagged-unions/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/masonlab-one/json-tagged-unions/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/masonlab-one/json-tagged-unions/releases/tag/v0.1.0
