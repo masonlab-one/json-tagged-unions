@@ -13,6 +13,8 @@ Thanks for helping. A few rules keep the package small and dependable:
    `dotnet format analyzers src/<package> --diagnostics RS0016` to add new entries). Removing or changing a shipped
    entry is a breaking change.
 4. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
+5. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
