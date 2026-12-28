@@ -41,6 +41,12 @@ A union with a string, number, Boolean or array case gets no discriminator: thos
 of unknown shape (`JsonElement`, `object`) matches any value, so the union becomes `anyOf`. Both are deliberate; see
 [OpenAPI schemas](flows/openapi-schemas.md#mixed-unions-get-no-discriminator).
 
+## The tags in the document differ from the ones my controllers send
+
+The naming policy is set only through `AddJsonOptions`, which the OpenAPI document does not read. Set it with
+`ConfigureHttpJsonOptions` as well. See
+[Apps with controllers](flows/openapi-schemas.md#apps-with-controllers).
+
 ## Why do I declare the converter class myself?
 
 System.Text.Json's source generator cannot see code that another generator writes. A class you declare is visible to

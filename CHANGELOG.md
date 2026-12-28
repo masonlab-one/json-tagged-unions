@@ -7,6 +7,11 @@ in `PublicAPI.*.txt`) needs a new major version.
 
 ## [Unreleased]
 
+### Documentation
+
+- How to use `AddTaggedUnions()` in an app with controllers: the OpenAPI document reads `ConfigureHttpJsonOptions`,
+  not `AddJsonOptions`, so a naming policy or a registered union converter belongs in both.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

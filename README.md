@@ -127,6 +127,11 @@ components stay untagged. A union with string, number, Boolean or array cases ge
 those values carry no tag. Details:
 [OpenAPI schemas](https://github.com/masonlab-one/json-tagged-unions/blob/main/docs/flows/openapi-schemas.md).
 
+Using controllers? ASP.NET Core builds the document from `ConfigureHttpJsonOptions`, not from
+`AddControllers().AddJsonOptions(...)`. Set a naming policy or a union converter in both, or the tags in the document
+can differ from the tags your controllers send. See
+[Apps with controllers](https://docs.masonlab.one/packages/json-tagged-unions/openapi-schemas/#apps-with-controllers).
+
 ### Analyzer
 
 | Id | Severity | When |

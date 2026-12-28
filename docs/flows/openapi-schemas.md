@@ -77,8 +77,8 @@ flowchart TD
 
 1. The transformer reads the union's tag map from its generated converter
    (`JsonUnionTagMap.FromConverter(jsonTypeInfo.Converter)`): the tag property, the case types, and each case's tag
-   under the app's `JsonOptions`. The tags are the ones the converter writes, naming policy included, also when the
-   attributes are on a converter registered in `JsonSerializerOptions.Converters`.
+   under the options set with `ConfigureHttpJsonOptions`. The tags are the ones the converter writes, naming policy
+   included, also when the attributes are on a converter registered in `JsonSerializerOptions.Converters`.
 2. Each object case gets a component of its own, named after the union and the case (`PetCat`, `ResultOfOrderOrder`):
    `allOf` a schema with only the tag property, first, and the case type's schema. The tag is a required string with a
    single value.
@@ -90,6 +90,27 @@ flowchart TD
    string case, never to the number case.
 5. The union becomes `oneOf` the cases. When every case is an object, it also gets `type: object` and a `discriminator`
    on the tag property with a mapping from each tag to its case component.
+
+## Apps with controllers
+
+ASP.NET Core has two sets of JSON options. Controllers send JSON with the ones from `AddJsonOptions`. The OpenAPI
+document is always built from the ones in `ConfigureHttpJsonOptions`, for controllers too. A naming policy set only
+through `AddJsonOptions` makes a controller send `"kind":"big_cat"` while the document says `bigCat`.
+
+Give both the same settings:
+
+```csharp
+static void ConfigureJson(JsonSerializerOptions json) =>
+    json.PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower;
+
+builder.Services.AddControllers()
+    .AddJsonOptions(options => ConfigureJson(options.JsonSerializerOptions));   // what controllers send
+builder.Services.ConfigureHttpJsonOptions(options =>
+    ConfigureJson(options.SerializerOptions));                                  // what the document describes
+```
+
+A converter registered in `JsonSerializerOptions.Converters` also belongs in both. A converter named in
+`[JsonConverter]` on the union, and tags given in `[JsonUnionCase]`, are the same everywhere and need nothing extra.
 
 ## Mixed unions get no discriminator
 
